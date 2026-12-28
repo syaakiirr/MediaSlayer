@@ -3,7 +3,6 @@ import {
   Outlet,
   Scripts,
   createRootRoute,
-  useRouterState,
 } from '@tanstack/react-router'
 
 import { Toaster } from '@/components/ui/sonner'
@@ -14,8 +13,27 @@ import { SiteFooter } from '@/components/site/footer'
 
 import '../styles.css'
 
-const siteName = 'MEDIA SLAYER — Digital Communication Team, USM'
-const siteDescription = "MEDIA SLAYER — We don't just create content. We create with strategy, creativity and purpose. A Digital Communication team from Universiti Sains Malaysia."
+const siteName = 'MEDIA SLAYER × EXMAG — Scan Smarter. Work Better.'
+const siteDescription =
+  'Smarter identification. Better business workflows. Discover technology solutions with EXMAG.'
+
+// Only these Material Symbols are downloaded. Google requires alphabetical order.
+const iconNames = [
+  'arrow_forward',
+  'barcode_scanner',
+  'bolt',
+  'campaign',
+  'groups',
+  'menu',
+  'open_in_new',
+  'palette',
+  'play_circle',
+  'psychology',
+  'qr_code_2',
+  'support_agent',
+  'target',
+  'visibility',
+]
 
 export const Route = createRootRoute({
   head: () => ({
@@ -60,12 +78,16 @@ export const Route = createRootRoute({
       },
       {
         rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Geist:wght@500;600;700&display=swap',
+      },
+      {
+        rel: 'stylesheet',
+        href: `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700&icon_names=${iconNames.join(',')}&display=block`,
       },
       {
         rel: 'icon',
-        type: 'image/svg+xml',
-        href: '/favicon.svg',
+        type: 'image/png',
+        href: '/favicon.png',
       },
     ],
   }),
@@ -75,37 +97,30 @@ export const Route = createRootRoute({
 })
 
 function SiteLayout() {
-  const pathname = useRouterState({ select: (s) => s.location.pathname })
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <a
         href="#main"
-        className="sr-only z-[80] bg-slay px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="sr-only z-[80] bg-light-primary px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         Skip to content
       </a>
       <SiteHeader />
-      <div key={`wipe-${pathname}`} aria-hidden className="route-wipe" />
-      <main id="main" key={pathname} className="page-enter">
+      <main id="main" className="flex-1">
         <Outlet />
       </main>
       <SiteFooter />
-    </>
+    </div>
   )
 }
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
         <HeadContent />
       </head>
-      <body className="grain">
+      <body>
         <TooltipProvider>{children}</TooltipProvider>
         <Toaster />
         <Scripts />

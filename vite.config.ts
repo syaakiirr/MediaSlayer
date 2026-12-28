@@ -6,7 +6,13 @@ import netlify from '@netlify/vite-plugin-tanstack-start'
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [tailwindcss(), netlify(), tanstackStart(), viteReact()],
+  plugins: [
+    tailwindcss(),
+    // Laman ini tiada Edge Functions. Emulasinya crash dengan Deno 2.9.10 (flag --allow-scripts tidak disokong).
+    netlify({ dev: { edgeFunctions: { enabled: false } } }),
+    tanstackStart(),
+    viteReact(),
+  ],
 })
 
 export default config

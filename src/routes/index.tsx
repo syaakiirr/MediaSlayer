@@ -1,288 +1,337 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
-import { brand, home, nav } from '@/content/site'
-import { Reveal } from '@/components/site/reveal'
-import { MediaSlot } from '@/components/site/placeholder'
-import { Marquee } from '@/components/site/marquee'
-import { SectionLabel } from '@/components/site/section-label'
+import { Link, createFileRoute } from '@tanstack/react-router'
+import { Icon } from '@/components/site/icon'
+import { EXMAG_CONTACT_URL } from '@/content/site'
 
 export const Route = createFileRoute('/')({
-  component: Home,
+  head: () => ({
+    meta: [{ title: 'MEDIA SLAYER × EXMAG — Scan Smarter. Work Better.' }],
+  }),
+  component: HomePage,
 })
 
-const cdn = (file: string, w: number) =>
-  `/.netlify/images?url=/img/${file}&w=${w}&fm=webp&q=78`
-
-function Home() {
+function HomePage() {
   return (
     <>
-      <Hero />
-      <Marquee
-        items={['We create', 'We connect', 'We make an impact', 'Strategy', 'Creativity', 'Purpose']}
-        className="bg-slay py-4 font-display text-xl font-black text-white uppercase sm:text-2xl"
-      />
-      <Intro />
-      <Featured />
-      <SectionIndex />
-      <StrategyTeaser />
-    </>
-  )
-}
-
-function Hero() {
-  const lines = ['WE CREATE.', 'WE CONNECT.', 'WE MAKE AN', 'IMPACT.']
-  return (
-    <section className="dark relative isolate flex min-h-svh flex-col overflow-hidden bg-ink pt-16 text-paper">
-      <img
-        src={cdn('hero.jpg', 2000)}
-        srcSet={`${cdn('hero.jpg', 900)} 900w, ${cdn('hero.jpg', 1400)} 1400w, ${cdn('hero.jpg', 2000)} 2000w`}
-        sizes="100vw"
-        alt=""
-        fetchPriority="high"
-        className="absolute inset-0 -z-10 size-full object-cover object-[70%_center] opacity-90"
-      />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/75 to-ink/10" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-ink to-transparent" />
-
-      <div className="mx-auto flex w-full max-w-content flex-1 flex-col px-5 sm:px-8">
-        <div className="flex items-center justify-between pt-8 font-mono text-[11px] tracking-[0.22em] text-paper/60 uppercase">
-          <span>{brand.descriptor}</span>
-          <span className="hidden sm:inline">Portfolio — Vol. 01</span>
-        </div>
-
-        <div className="flex flex-1 flex-col justify-center py-12">
-          <h1 className="font-display text-[clamp(1.9rem,7.6vw,8rem)] leading-[0.86] font-black tracking-[-0.035em]">
-            {lines.map((l, i) => (
-              <span key={l} className="line-mask">
+      <section className="bg-obsidian text-on-obsidian border-b border-dark-outline-variant">
+        <div className="max-w-[1280px] mx-auto px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div className="flex flex-wrap items-center gap-gutter-sm">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian-surface border border-dark-outline-variant text-on-obsidian font-label text-label-sm uppercase tracking-wider">
                 <span
-                  style={{ '--d': `${150 + i * 110}ms` } as React.CSSProperties}
-                  className={
-                    i === 3
-                      ? 'text-slay'
-                      : i === 1
-                        ? 'text-outline-paper'
-                        : undefined
-                  }
-                >
-                  {l}
-                </span>
+                  className="w-2 h-2 rounded-full bg-brand-red"
+                  aria-hidden="true"
+                ></span>
+                <span>MEDIA SLAYER × EXMAG</span>
               </span>
-            ))}
-          </h1>
+              <span className="font-label text-label-sm text-on-obsidian-muted uppercase tracking-wider">
+                USM × Exclusive Magnitude (M) Sdn Bhd
+              </span>
+            </div>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-12 md:items-end">
-            <p className="animate-in fade-in slide-in-from-bottom-3 fill-mode-both font-serif text-2xl leading-snug text-paper/85 italic delay-700 duration-700 md:col-span-5">
-              {brand.tagline}
-            </p>
-            <div className="animate-in fade-in slide-in-from-bottom-3 fill-mode-both flex flex-wrap gap-3 delay-[850ms] duration-700 md:col-span-6 md:col-start-7 md:justify-end">
+            <div className="flex flex-col gap-gutter-md">
+              <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-obsidian text-balance uppercase">
+                SCAN SMARTER.
+                <br />
+                <span className="text-light-inverse-primary">WORK BETTER.</span>
+              </h1>
+
+              <p className="font-body italic text-body-lg text-on-obsidian-muted max-w-prose text-pretty">
+                Smarter identification. Better business workflows. Discover
+                technology solutions with EXMAG.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
               <Link
-                to="/works"
-                className="group inline-flex items-center gap-3 bg-slay px-6 py-4 font-mono text-xs tracking-[0.16em] text-white uppercase transition-colors hover:bg-paper hover:text-ink"
+                to="/portfolio"
+                className="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
               >
-                See our work
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <Icon name="play_circle" className="text-title-md" />
+                <span>Explore Portfolio</span>
               </Link>
-              <Link
-                to="/team"
-                className="inline-flex items-center gap-3 border border-paper/30 px-6 py-4 font-mono text-xs tracking-[0.16em] uppercase transition-colors hover:border-paper hover:bg-paper hover:text-ink"
+
+              <a
+                href={EXMAG_CONTACT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-gutter-sm bg-obsidian-surface text-on-obsidian border border-dark-outline-variant px-gutter-lg py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:border-on-obsidian focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-obsidian"
               >
-                Meet the team
-              </Link>
+                <span>Get In Touch</span>
+              </a>
+            </div>
+
+            <div className="pt-gutter-md border-t border-dark-outline-variant flex items-center gap-gutter-sm">
+              <span
+                className="w-8 h-0.5 bg-brand-red inline-block"
+                aria-hidden="true"
+              ></span>
+              <p className="font-label text-label-sm text-on-obsidian uppercase tracking-wider">
+                SEE THE LINE, REMEMBER EXMAG EVERY TIME.
+              </p>
             </div>
           </div>
-        </div>
 
-        <div className="flex items-center justify-between border-t border-white/15 py-5 font-mono text-[11px] tracking-[0.22em] text-paper/60 uppercase">
-          <a href="#intro" className="inline-flex items-center gap-2 hover:text-slay">
-            <ArrowDown className="size-3.5 animate-bounce motion-reduce:animate-none" />
-            Scroll
-          </a>
-          <span>Client — EXMAG</span>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Intro() {
-  return (
-    <section id="intro" className="scroll-mt-16 bg-background py-24 sm:py-36">
-      <div className="mx-auto grid max-w-content gap-14 px-5 sm:px-8 md:grid-cols-12">
-        <Reveal className="md:col-span-7">
-          <SectionLabel num="01" className="mb-8 text-muted-foreground">
-            Who we are
-          </SectionLabel>
-          <h2 className="font-display text-[clamp(2rem,4.6vw,4.5rem)] leading-[0.95] font-black tracking-[-0.02em] uppercase">
-            We don&rsquo;t just create content.
-          </h2>
-          <p className="mt-5 font-serif text-[clamp(1.6rem,3.2vw,3rem)] leading-[1.05] text-slay italic">
-            We create with strategy, creativity and purpose.
-          </p>
-        </Reveal>
-        <Reveal delay={150} className="flex flex-col justify-end md:col-span-4 md:col-start-9">
-          <p className="text-lg leading-relaxed text-muted-foreground">{home.intro}</p>
-          <Link
-            to="/about"
-            className="group mt-8 inline-flex items-center gap-2 self-start border-b-2 border-slay pb-1 font-mono text-xs tracking-[0.16em] uppercase"
-          >
-            About Media Slayer
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </Reveal>
-      </div>
-    </section>
-  )
-}
-
-function Featured() {
-  const f = home.featured
-  return (
-    <section className="dark relative bg-ink py-24 text-paper sm:py-32">
-      <div className="mx-auto max-w-content px-5 sm:px-8">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <SectionLabel num="★" className="text-paper/60">
-            {f.label}
-          </SectionLabel>
-          <span className="font-mono text-[11px] tracking-[0.22em] text-paper/50 uppercase">
-            Client · {f.client}
-          </span>
-        </div>
-
-        <div className="grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-8">
-            <Link
-              to="/social"
-              className="group relative block aspect-video overflow-hidden"
-              aria-label={`${f.title} — view social media portfolio`}
-            >
-              <div className="size-full transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none">
-                <MediaSlot
-                  src={f.video || f.poster}
-                  kind="video"
-                  tone="dark"
-                  label="Featured video — upload coming soon"
-                />
+          <div className="lg:col-span-6">
+            <div className="relative rounded-md overflow-hidden border border-dark-outline-variant bg-obsidian-surface shadow-2xl shadow-brand-red/15">
+              <img
+                src="/img/argox-showcase.webp"
+                alt="EXMAG Argox Smart Scanning Showcase featuring barcode scanners, QR/RFID capture, and industrial label printer"
+                className="w-full aspect-[3/2] object-cover"
+              />
+              <div className="p-gutter-lg border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md bg-obsidian-surface">
+                <div className="flex items-center gap-gutter-sm">
+                  <Icon
+                    name="barcode_scanner"
+                    className="text-light-inverse-primary text-title-lg"
+                  />
+                  <span className="font-label text-label-sm text-on-obsidian uppercase tracking-wider">
+                    AIDC Hardware &amp; Data Capture
+                  </span>
+                </div>
+                <span className="font-label text-label-sm text-on-obsidian-muted uppercase tracking-wider tabular-nums">
+                  Est. 1994 • Penang &amp; KL
+                </span>
               </div>
-              <span className="absolute top-0 left-0 bg-slay px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-white uppercase">
-                EXMAG × Media Slayer
-              </span>
-            </Link>
-          </Reveal>
-
-          <Reveal delay={150} className="flex flex-col justify-between gap-10 lg:col-span-4">
-            <div>
-              <h2 className="font-display text-[clamp(2rem,3.6vw,3.25rem)] leading-[0.92] font-black tracking-[-0.02em] uppercase">
-                {f.title}
-              </h2>
-              <p className="mt-6 text-lg leading-relaxed text-paper/70">{f.summary}</p>
             </div>
-            <ul className="divide-y divide-white/10 border-y border-white/10">
-              {(
-                [
-                  ['/strategy', 'The strategy'],
-                  ['/social', 'Social media content'],
-                  ['/works', 'Creative works'],
-                ] as const
-              ).map(([to, label]) => (
-                <li key={to}>
-                  <Link
-                    to={to}
-                    className="group flex items-center justify-between py-4 font-mono text-xs tracking-[0.16em] uppercase transition-colors hover:text-slay"
-                  >
-                    {label}
-                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function SectionIndex() {
-  const items = nav.filter((n) => n.to !== '/')
-  return (
-    <section className="bg-background py-24 sm:py-32">
-      <div className="mx-auto max-w-content px-5 sm:px-8">
-        <div className="mb-14 grid gap-6 md:grid-cols-12">
-          <Reveal className="md:col-span-6">
-            <SectionLabel num="02—08" className="mb-6 text-muted-foreground">
-              Explore
-            </SectionLabel>
-            <h2 className="font-display text-[clamp(2.25rem,5vw,4.75rem)] leading-[0.9] font-black tracking-[-0.02em] uppercase">
-              Inside the <span className="text-slay">portfolio</span>
-            </h2>
-          </Reveal>
-        </div>
-
-        <ul className="border-t border-foreground">
-          {items.map((n, i) => (
-            <Reveal as="li" key={n.to} delay={i * 50} className="border-b border-foreground">
-              <Link
-                to={n.to}
-                className="group relative grid grid-cols-[3rem_1fr_auto] items-center gap-4 overflow-hidden py-6 sm:grid-cols-[5rem_1fr_1fr_auto] sm:py-8"
-              >
-                <span className="absolute inset-0 -z-0 origin-bottom scale-y-0 bg-slay transition-transform duration-500 ease-[cubic-bezier(0.7,0,0.2,1)] group-hover:scale-y-100 motion-reduce:transition-none" />
-                <span className="relative font-mono text-sm text-slay transition-colors group-hover:text-white">
-                  {n.num}
-                </span>
-                <span className="font-display relative text-[clamp(1.5rem,3.6vw,3.25rem)] leading-none font-black uppercase transition-[color,transform] duration-500 group-hover:translate-x-3 group-hover:text-white motion-reduce:transition-none">
-                  {n.label}
-                </span>
-                <span className="relative hidden text-muted-foreground transition-colors group-hover:text-white/85 sm:block">
-                  {n.blurb}
-                </span>
-                <ArrowUpRight className="relative size-6 transition-[color,transform] duration-500 group-hover:rotate-45 group-hover:text-white motion-reduce:transition-none sm:size-8" />
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )
-}
-
-function StrategyTeaser() {
-  return (
-    <section className="relative overflow-hidden bg-background pb-24 sm:pb-32">
-      <div className="mx-auto grid max-w-content items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
-        <Reveal className="relative lg:col-span-7">
-          <div className="aspect-[4/3] overflow-hidden">
-            <img
-              src={cdn('strategy.jpg', 1400)}
-              srcSet={`${cdn('strategy.jpg', 800)} 800w, ${cdn('strategy.jpg', 1400)} 1400w`}
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              alt="Storyboards, sticky notes and a mood board laid out on a dark desk"
-              loading="lazy"
-              className="size-full object-cover"
-            />
           </div>
-          <span className="absolute -bottom-5 left-6 bg-ink px-4 py-3 font-mono text-[11px] tracking-[0.2em] text-paper uppercase">
-            Research → Insight → Content
-          </span>
-        </Reveal>
-        <Reveal delay={150} className="lg:col-span-4 lg:col-start-9">
-          <h2 className="font-display text-[clamp(2.25rem,4.5vw,4rem)] leading-[0.9] font-black tracking-[-0.02em] uppercase">
-            Strategy <span className="text-outline">first.</span>
-            <br />
-            Content <span className="text-slay">second.</span>
-          </h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            See how we researched EXMAG&rsquo;s audience, set communication
-            objectives and built content pillars for each platform.
-          </p>
-          <Link
-            to="/strategy"
-            className="group mt-8 inline-flex items-center gap-3 bg-ink px-6 py-4 font-mono text-xs tracking-[0.16em] text-paper uppercase transition-colors hover:bg-slay"
-          >
-            Strategy & Approach
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </Reveal>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <section
+        id="exmag"
+        className="bg-light-surface text-light-on-surface border-b border-light-outline-variant"
+      >
+        <div className="max-w-[1280px] mx-auto px-page-margin py-section-sm lg:py-section-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div className="lg:col-span-5 flex flex-col gap-gutter-md">
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+              Exclusive Magnitude (M) Sdn Bhd
+            </span>
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Automatic Identification and Data Capture for modern business
+              operations.
+            </h2>
+          </div>
+
+          <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <p className="font-body italic text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Every business relies on information. Capturing that information
+              efficiently can make a difference in daily operations. EXMAG
+              provides Automatic Identification and Data Capture (AIDC)
+              solutions to support businesses with smarter identification and
+              data capture technologies.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
+                  1994
+                </span>
+                <span className="font-body text-body-md text-light-on-surface-variant">
+                  Established Malaysian B2B technology provider
+                </span>
+              </div>
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-headline text-headline-md text-light-on-surface">
+                  Penang &amp; KL
+                </span>
+                <span className="font-body text-body-md text-light-on-surface-variant">
+                  Business presence serving operations nationwide
+                </span>
+              </div>
+              <div className="flex flex-col gap-gutter-xs">
+                <span className="font-headline text-headline-md text-light-primary">
+                  4 Pillars
+                </span>
+                <span className="font-body text-body-md text-light-on-surface-variant">
+                  Barcode, RFID, Mobile Computing &amp; Wireless
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="campaigns"
+        className="bg-obsidian text-on-obsidian border-b border-dark-outline-variant"
+      >
+        <div className="max-w-[1280px] mx-auto px-page-margin py-section-sm lg:py-section-lg flex flex-col gap-gutter-xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div className="lg:col-span-6 flex flex-col gap-gutter-md">
+              <span className="font-label text-label-sm text-light-inverse-primary uppercase tracking-wider">
+                MEDIA SLAYER • Universiti Sains Malaysia
+              </span>
+              <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-obsidian text-balance">
+                Strategic digital communication built to translate B2B
+                technology into clear brand stories.
+              </h2>
+              <p className="font-body italic text-body-md text-on-obsidian-muted max-w-prose text-pretty">
+                MEDIA SLAYER is a seven-member Digital Communication team from
+                Universiti Sains Malaysia partnering with EXMAG across research,
+                content strategy, social media execution, KOL collaboration, and
+                performance analytics.
+              </p>
+
+              <div className="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+                <div className="flex flex-col gap-gutter-xs">
+                  <span className="font-display text-display-lg-mobile md:text-display-lg text-light-inverse-primary tabular-nums">
+                    1,000+
+                  </span>
+                  <span className="font-label text-label-sm text-on-obsidian uppercase tracking-wider">
+                    Threads Followers Milestone
+                  </span>
+                </div>
+                <div className="flex flex-col gap-gutter-xs">
+                  <span className="font-display text-display-lg-mobile md:text-display-lg text-on-obsidian tabular-nums">
+                    3 + 2
+                  </span>
+                  <span className="font-label text-label-sm text-on-obsidian-muted uppercase tracking-wider">
+                    Platforms &amp; KOL Collaborations
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <figure className="rounded-md overflow-hidden border-2 border-brand-red bg-light-surface shadow-xl shadow-brand-red/20">
+                <div className="p-gutter-md bg-light-surface flex items-center justify-center">
+                  <img
+                    src="/img/social-qr.webp"
+                    alt="Official EXMAG social media QR codes for LinkedIn, Facebook, and Threads (@exmagmalaysia)"
+                    className="w-full h-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="px-gutter-lg py-gutter-sm bg-obsidian-surface border-t border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+                  <span className="font-label text-label-sm text-on-obsidian uppercase tracking-wider">
+                    Scan to Follow Our Social Media
+                  </span>
+                  <span className="font-label text-label-sm text-light-inverse-primary uppercase tracking-wider">
+                    @exmagmalaysia
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <Link
+              to="/contact"
+              className="group h-full flex flex-col justify-between bg-obsidian-surface text-on-obsidian border border-dark-outline-variant rounded-md p-gutter-lg shadow-lg transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-brand-red hover:shadow-xl hover:shadow-brand-red/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+            >
+              <header className="mb-gutter-md flex items-start justify-between gap-gutter-md">
+                <div className="flex flex-col gap-gutter-xs">
+                  <p className="font-label text-label-sm text-light-inverse-primary uppercase">
+                    Threads • Engage &amp; Connect
+                  </p>
+                  <h3 className="font-title text-title-lg text-on-obsidian">
+                    Conversational Brand Engagement
+                  </h3>
+                </div>
+                <Icon
+                  name="arrow_forward"
+                  className="text-light-inverse-primary transition-transform duration-state-change group-hover:translate-x-0.5"
+                />
+              </header>
+              <div>
+                <p className="font-body text-body-md text-on-obsidian-muted text-pretty">
+                  Industry discussions, audience questions, and conversational
+                  posts that grew EXMAG's Threads presence past 1,000+
+                  followers.
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              to="/contact"
+              className="group h-full flex flex-col justify-between bg-obsidian-surface text-on-obsidian border border-dark-outline-variant rounded-md p-gutter-lg shadow-lg transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-brand-red hover:shadow-xl hover:shadow-brand-red/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+            >
+              <header className="mb-gutter-md flex items-start justify-between gap-gutter-md">
+                <div className="flex flex-col gap-gutter-xs">
+                  <p className="font-label text-label-sm text-light-inverse-primary uppercase">
+                    LinkedIn • Inform &amp; Credibility
+                  </p>
+                  <h3 className="font-title text-title-lg text-on-obsidian">
+                    B2B Corporate Positioning
+                  </h3>
+                </div>
+                <Icon
+                  name="arrow_forward"
+                  className="text-light-inverse-primary transition-transform duration-state-change group-hover:translate-x-0.5"
+                />
+              </header>
+              <div>
+                <p className="font-body text-body-md text-on-obsidian-muted text-pretty">
+                  Professional business content, company awareness posts, and
+                  industry-related information tailored for operations and
+                  technology decision-makers.
+                </p>
+              </div>
+            </Link>
+
+            <Link
+              to="/contact"
+              className="group h-full flex flex-col justify-between bg-obsidian-surface text-on-obsidian border border-dark-outline-variant rounded-md p-gutter-lg shadow-lg transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-brand-red hover:shadow-xl hover:shadow-brand-red/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+            >
+              <header className="mb-gutter-md flex items-start justify-between gap-gutter-md">
+                <div className="flex flex-col gap-gutter-xs">
+                  <p className="font-label text-label-sm text-light-inverse-primary uppercase">
+                    Facebook • Educate &amp; Promote
+                  </p>
+                  <h3 className="font-title text-title-lg text-on-obsidian">
+                    Educational Carousels &amp; Visuals
+                  </h3>
+                </div>
+                <Icon
+                  name="arrow_forward"
+                  className="text-light-inverse-primary transition-transform duration-state-change group-hover:translate-x-0.5"
+                />
+              </header>
+              <div>
+                <p className="font-body text-body-md text-on-obsidian-muted text-pretty">
+                  Informative graphics, promotional posts, and educational
+                  carousels simplifying AIDC technology for business owners and
+                  warehouse teams.
+                </p>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="bg-light-surface text-light-on-surface">
+        <div className="max-w-[1280px] mx-auto px-page-margin py-section-sm lg:py-section-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
+          <div className="flex flex-col gap-gutter-sm max-w-prose">
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+              SEE THE LINE, REMEMBER EXMAG EVERY TIME.
+            </span>
+            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface uppercase">
+              Ready to work smarter? Let's talk.
+            </h2>
+            <p className="font-body italic text-body-md text-light-on-surface-variant text-pretty">
+              Looking for smarter ways to manage information and support your
+              business operations? Discover how EXMAG's AIDC solutions can fit
+              your workflow.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-gutter-md">
+            <a
+              href="#exmag"
+              className="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-lg py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
+              <span>Discover EXMAG</span>
+            </a>
+
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center gap-gutter-sm bg-obsidian-surface text-on-obsidian border border-obsidian-surface px-gutter-lg py-3.5 rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-obsidian focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian"
+            >
+              <span>Contact EXMAG</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }

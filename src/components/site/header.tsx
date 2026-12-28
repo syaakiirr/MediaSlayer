@@ -1,140 +1,120 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet'
-import { brand, nav } from '@/content/site'
-import { cn } from '@/lib/utils'
-import { Logo } from './logo'
+import { Icon } from '@/components/site/icon'
+import { EXMAG_CONTACT_URL, nav } from '@/content/site'
 
 export function SiteHeader() {
-  const [hidden, setHidden] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
-  useEffect(() => {
-    let last = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      setScrolled(y > 24)
-      setHidden(y > 200 && y > last)
-      last = y
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const links = nav.filter((n) => n.to !== '/contact')
-
   return (
-    <header
-      className={cn(
-        'dark fixed inset-x-0 top-0 z-50 text-paper transition-[transform,background-color,border-color] duration-500 motion-reduce:transition-none',
-        hidden && !open ? '-translate-y-full' : 'translate-y-0',
-        scrolled
-          ? 'border-b border-white/10 bg-ink/90 backdrop-blur-md'
-          : 'border-b border-transparent bg-ink',
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-content items-center justify-between gap-6 px-5 sm:px-8">
-        <Link to="/" aria-label={`${brand.name} home`} className="shrink-0">
-          <Logo />
+    <header className="sticky top-0 z-50 bg-obsidian border-b border-dark-outline-variant">
+      <div className="max-w-[1280px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <Link
+          to="/"
+          aria-label="MEDIA SLAYER × EXMAG home"
+          onClick={() => setOpen(false)}
+          className="flex items-center gap-gutter-md shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
+        >
+          <img
+            src="/img/logo-media-slayers.webp"
+            alt="MEDIA SLAYERS"
+            width={360}
+            height={240}
+            className="h-10 w-auto object-contain rounded-sm"
+          />
+          <span
+            aria-hidden="true"
+            className="font-label text-label-sm text-on-obsidian-muted"
+          >
+            ×
+          </span>
+          <span className="inline-flex items-center bg-light-surface px-2 py-1 rounded-sm">
+            <img
+              src="/img/logo-exmag.webp"
+              alt="EXMAG"
+              width={480}
+              height={139}
+              className="h-7 w-auto object-contain"
+            />
+          </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
-            {links.map((n) => (
-              <li key={n.to}>
-                <Link
-                  to={n.to}
-                  activeOptions={{ exact: n.to === '/' }}
-                  className="group relative block px-2.5 py-2 font-mono text-[11px] tracking-[0.14em] text-paper/70 uppercase transition-colors hover:text-paper data-[status=active]:text-paper xl:px-3"
-                >
-                  <span className="mr-1 text-slay">{n.num}</span>
-                  {n.short}
-                  <span className="absolute inset-x-2.5 bottom-1 h-px origin-left scale-x-0 bg-slay transition-transform duration-300 group-hover:scale-x-100 group-data-[status=active]:scale-x-100 motion-reduce:transition-none" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-gutter-lg"
+        >
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === '/' }}
+              className="font-label text-label-lg"
+              activeProps={{
+                className: 'text-on-obsidian border-b-2 border-brand-red pb-1',
+              }}
+              inactiveProps={{
+                className:
+                  'text-on-obsidian-muted hover:text-on-obsidian transition-colors duration-state-change',
+              }}
+            >
+              {n.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link
-            to="/contact"
-            className="group hidden items-center gap-2 bg-slay px-4 py-2.5 font-mono text-[11px] tracking-[0.14em] text-white uppercase transition-colors hover:bg-paper hover:text-ink sm:inline-flex"
+        <div className="flex items-center gap-gutter-sm shrink-0">
+          <a
+            href={EXMAG_CONTACT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary px-gutter-md py-2.5 rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change ease-state-change hover:bg-brand-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red"
           >
-            08 Contact
-            <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-              <button
-                type="button"
-                aria-label="Open menu"
-                className="grid size-10 place-items-center border border-white/20 text-paper transition-colors hover:border-slay hover:bg-slay lg:hidden"
-              >
-                <Menu className="size-5" />
-              </button>
-            </SheetTrigger>
-            <SheetContent
-              side="top"
-              showCloseButton={false}
-              className="dark h-svh max-h-svh overflow-y-auto border-0 bg-ink text-paper"
-            >
-              <div className="flex h-16 items-center justify-between px-5 sm:px-8">
-                <Logo />
-                <SheetClose asChild>
-                  <button
-                    type="button"
-                    aria-label="Close menu"
-                    className="grid size-10 place-items-center border border-white/20 transition-colors hover:border-slay hover:bg-slay"
-                  >
-                    <X className="size-5" />
-                  </button>
-                </SheetClose>
-              </div>
-              <SheetTitle className="sr-only">Menu</SheetTitle>
-              <SheetDescription className="sr-only">
-                Navigate to any section of the MEDIA SLAYER site.
-              </SheetDescription>
-              <nav aria-label="Mobile" className="px-5 pb-10 sm:px-8">
-                <ul className="divide-y divide-white/10 border-y border-white/10">
-                  {nav.map((n, i) => (
-                    <li
-                      key={n.to}
-                      className="animate-in fade-in slide-in-from-bottom-4 fill-mode-both duration-500"
-                      style={{ animationDelay: `${80 + i * 45}ms` }}
-                    >
-                      <Link
-                        to={n.to}
-                        activeOptions={{ exact: n.to === '/' }}
-                        onClick={() => setOpen(false)}
-                        className="group flex items-baseline gap-4 py-4 data-[status=active]:text-slay"
-                      >
-                        <span className="font-mono text-xs text-slay">{n.num}</span>
-                        <span className="font-display text-[clamp(1.6rem,6vw,2.6rem)] leading-none font-black uppercase transition-transform duration-300 group-hover:translate-x-2 motion-reduce:transition-none">
-                          {n.label}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-8 max-w-sm font-serif text-xl text-paper/60 italic">
-                  {brand.tagline}
-                </p>
-              </nav>
-            </SheetContent>
-          </Sheet>
+            Get In Touch
+          </a>
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-dark-outline-variant text-on-obsidian hover:border-brand-red"
+          >
+            <Icon name="menu" className="text-title-lg" />
+          </button>
         </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="lg:hidden bg-obsidian-surface border-t border-dark-outline-variant px-page-margin py-gutter-md"
+      >
+        <nav
+          className="flex flex-col gap-gutter-sm"
+          aria-label="Mobile Navigation"
+        >
+          {nav.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === '/' }}
+              onClick={() => setOpen(false)}
+              className="font-label text-label-lg py-2 border-b border-dark-outline-variant"
+              activeProps={{ className: 'text-on-obsidian' }}
+              inactiveProps={{ className: 'text-on-obsidian-muted' }}
+            >
+              {n.label}
+            </Link>
+          ))}
+          <a
+            href={EXMAG_CONTACT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-label text-label-lg text-light-inverse-primary py-2"
+          >
+            Get In Touch
+          </a>
+        </nav>
       </div>
     </header>
   )
