@@ -198,6 +198,11 @@ function AboutPage() {
                 specialists leading strategy, creative production, KOL outreach,
                 and analytics for EXMAG.
               </p>
+              <p className="font-body text-body-md text-light-on-surface max-w-prose text-pretty border-l-4 border-brand-red pl-gutter-md mt-gutter-sm">
+                We believe effective communication goes beyond creating
+                attractive content. It requires research, strategy, creativity
+                and a clear understanding of the audience.
+              </p>
             </div>
 
             <div className="lg:col-span-7">

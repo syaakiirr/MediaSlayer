@@ -420,7 +420,7 @@ function PortfolioPage() {
         <div className="max-w-[1280px] mx-auto px-page-margin py-section-sm lg:py-section-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-xl">
           <div className="flex flex-col gap-gutter-sm max-w-prose">
             <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
-              1,000+ Threads Followers • 3 Platforms
+              1,000+ Combined Followers • 3 Platforms
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface uppercase">
               Want to Collaborate on Digital Campaigns?

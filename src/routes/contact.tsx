@@ -177,11 +177,12 @@ function ContactPage() {
                 Threads • @exmagmalaysia
               </span>
               <h3 className="font-title text-title-lg text-light-on-surface">
-                1,000+ Followers Milestone
+                Conversational Brand Engagement
               </h3>
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                 Short-form brand stories, campaign teasers, and community
-                engagement that crossed 1,000+ followers during the campaign.
+                engagement that helped EXMAG pass 1,000+ combined followers
+                across all three platforms.
               </p>
             </div>
           </div>

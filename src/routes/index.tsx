@@ -35,6 +35,10 @@ function HomePage() {
                 <span className="text-light-inverse-primary">WORK BETTER.</span>
               </h1>
 
+              <p className="font-title text-title-lg text-on-obsidian uppercase tracking-wider text-balance border-l-4 border-brand-red pl-gutter-md">
+                See the line, remember EXMAG every time.
+              </p>
+
               <p className="font-body italic text-body-lg text-on-obsidian-muted max-w-prose text-pretty">
                 Smarter identification. Better business workflows. Discover
                 technology solutions with EXMAG.
@@ -58,16 +62,6 @@ function HomePage() {
               >
                 <span>Get In Touch</span>
               </a>
-            </div>
-
-            <div className="pt-gutter-md border-t border-dark-outline-variant flex items-center gap-gutter-sm">
-              <span
-                className="w-8 h-0.5 bg-brand-red inline-block"
-                aria-hidden="true"
-              ></span>
-              <p className="font-label text-label-sm text-on-obsidian uppercase tracking-wider">
-                SEE THE LINE, REMEMBER EXMAG EVERY TIME.
-              </p>
             </div>
           </div>
 
@@ -178,7 +172,7 @@ function HomePage() {
                     1,000+
                   </span>
                   <span className="font-label text-label-sm text-on-obsidian uppercase tracking-wider">
-                    Threads Followers Milestone
+                    Combined Followers Across 3 Platforms
                   </span>
                 </div>
                 <div className="flex flex-col gap-gutter-xs">
@@ -236,8 +230,8 @@ function HomePage() {
               <div>
                 <p className="font-body text-body-md text-on-obsidian-muted text-pretty">
                   Industry discussions, audience questions, and conversational
-                  posts that grew EXMAG's Threads presence past 1,000+
-                  followers.
+                  posts that helped grow EXMAG's combined following past 1,000+
+                  across three platforms.
                 </p>
               </div>
             </Link>
