@@ -2,6 +2,7 @@
   "name": "media-slayer",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.34.10",
   "scripts": {
     "dev": "vite dev --port 3000",
     "build": "vite build",
